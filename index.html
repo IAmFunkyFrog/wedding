@@ -1363,6 +1363,54 @@
         guestIndex++;
     });
 </script>
+
+<script>
+document.getElementById('guestForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const form = this;
+    const submitBtn = form.querySelector('button[type="submit"], input[type="submit"], .sm-form__btn');
+    const originalBtnText = submitBtn ? submitBtn.textContent : '';
+
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем...';
+    }
+
+    try {
+        const formData = new FormData(form);
+        const response = await fetch('submit_rsvp.php', {
+            method: 'POST',
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.status === 'success') {
+            alert(result.message);
+            form.reset();
+
+            // Удаляем дополнительные карточки гостей, оставляя только первую
+            document.querySelectorAll('#guestsList .sm-guest-card').forEach((card, index) => {
+                if (index > 0) card.remove();
+            });
+            if (typeof guestIndex !== 'undefined') {
+                guestIndex = 1;
+            }
+        } else {
+            alert(result.message || 'Пожалуйста, проверьте заполнение всех полей.');
+        }
+    } catch (error) {
+        alert('Не удалось связаться с сервером. Проверьте подключение к интернету.');
+    } finally {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+        }
+    }
+});
+</script>
+
                 <div class="item-animation item-atop">
                     <button type="submit" class="sm-btn text-paint-text" data-sm-anketa-send="1">Подтвердить</button>
                 </div>
