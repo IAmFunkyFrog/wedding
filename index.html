@@ -1388,7 +1388,7 @@ document.getElementById('guestForm').addEventListener('submit', async function(e
 
     try {
         const formData = new FormData(form);
-        const response = await fetch('submit_rsvp.php', {
+        const response = await fetch('http://212.193.23.121:8000/submit_rsvp.php', {
             method: 'POST',
             body: formData
         });
