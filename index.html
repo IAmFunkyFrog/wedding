@@ -1410,6 +1410,7 @@ document.getElementById('guestForm').addEventListener('submit', async function(e
             alert(result.message || 'Пожалуйста, проверьте заполнение всех полей.');
         }
     } catch (error) {
+        console.log(error);
         alert('Не удалось связаться с сервером. Проверьте подключение к интернету.');
     } finally {
         if (submitBtn) {
