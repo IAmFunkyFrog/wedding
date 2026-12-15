@@ -25,9 +25,15 @@
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
             <meta http-equiv="X-UA-Compatible" content="ie=edge">
-            <meta name="color-scheme" content="only light">
-            <meta name="supported-color-schemes" content="only light">
-            <meta name="color-scheme" content="only light">
+
+            <!-- avoiding chrome force dark mode -->
+            <script>
+            var isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if(isDarkMode){
+                document.write(`<meta name="color-scheme" content="dark Only"><\/meta>`);
+            }
+            </script>
+            
             <title>Свадьба Валерии и Степана!</title>
             <!--    <link rel="stylesheet" href="/sitemaker/css/style.min.css?v=--><!--">-->
             <style data-original-href="https://wedwed.ru/sitemaker/css/style10.min.css?v=1793786072">
