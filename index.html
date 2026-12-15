@@ -2068,11 +2068,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isDismissed()) return false;
 
     const isSamsung = /SamsungBrowser/i.test(navigator.userAgent);
-    const prefersDark = Boolean(
-      window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-    );
 
-    return isSamsung || prefersDark;
+    return isSamsung;
   }
 
   function showNotice() {
