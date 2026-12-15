@@ -2047,11 +2047,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const STORAGE_KEY = 'light_theme_notice_dismissed';
 
   function isDismissed() {
+    // TODO maybe show only one time?
+    /*
     try {
       return localStorage.getItem(STORAGE_KEY) === '1';
     } catch (e) {
       return false;
     }
+    */
+   return false;
   }
 
   function setDismissed() {
