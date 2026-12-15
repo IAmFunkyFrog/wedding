@@ -1388,7 +1388,7 @@ document.getElementById('guestForm').addEventListener('submit', async function(e
 
     try {
         const formData = new FormData(form);
-        const response = await fetch('https://212.193.23.121:8001/submit_rsvp.php', {
+        const response = await fetch('https://stepa-wedding.duckdns.org:8001/submit_rsvp.php', {
             method: 'POST',
             body: formData
         });
