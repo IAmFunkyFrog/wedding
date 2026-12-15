@@ -2099,7 +2099,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'z-index:2147483647'
     ].join(';');
 
-    banner.textContent = message;
+    banner.innerHTML = `<span style="color:#ff3b30; font-weight:900; font-size:18px; margin-right:6px; vertical-align:middle;">!</span>${message}`;
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
